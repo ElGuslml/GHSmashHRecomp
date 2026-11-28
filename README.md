@@ -6,6 +6,10 @@
 
 <p align="center">
   <a href="https://github.com/ElGuslml/GHSmashHRecomp/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ElGuslml/GHSmashHRecomp?style=for-the-badge&label=Latest%20release&color=f5a623"></a>
+  <a href="https://github.com/ElGuslml/GHSmashHRecomp/releases"><img alt="Latest beta" src="https://img.shields.io/github/v/release/ElGuslml/GHSmashHRecomp?include_prereleases&sort=semver&style=for-the-badge&label=Latest%20beta&color=b45309"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/ElGuslml/GHSmashHRecomp/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/ElGuslml/GHSmashHRecomp/total?style=for-the-badge&label=Downloads&color=30363d"></a>
   <a href="https://discord.gg/XQtM5TmNs8"><img alt="Discord: join the server" src="https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
   <a href="https://ko-fi.com/elguslml"><img alt="Ko-fi: support me" src="https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white"></a>
   <a href="https://x.com/ElGuslml"><img alt="X: follow @ElGuslml" src="https://img.shields.io/badge/X-Follow%20%40ElGuslml-000000?style=for-the-badge&logo=x&logoColor=white"></a>
@@ -26,15 +30,16 @@ Windows: no emulator to set up, sharp graphics, wide screens, high frame rates, 
 > whose songs are in it.
 
 > [!NOTE]
-> 🤘 **Beta.** Songs have been played with an Xbox 360 guitar. Drums and singing have not been tested in this game
-> yet. Guitar Hero: Smash Hits runs on Guitar Hero: Metallica's engine, and everything
-> [GHMetalRecomp](https://github.com/ElGuslml/GHMetalRecomp) fixes and adds is here too. If something goes wrong,
+> 🤘 **Version 1.0.** Songs have been played with an Xbox 360 guitar, and online with friends. Guitar Hero: Smash Hits
+> runs on Guitar Hero: Metallica's engine, and everything [GHMetalRecomp](https://github.com/ElGuslml/GHMetalRecomp)
+> and [GHVanHRecomp](https://github.com/ElGuslml/GHVanHRecomp) fix and add is here too, with what
+> [GHWoRRecomp](https://github.com/ElGuslml/GHWoRRecomp) brought them, such as its Mods tab. If something goes wrong,
 > please [tell us](#-reporting-a-problem)!
 
 > [!WARNING]
-> ⚠️ **Not tested yet:** AMD graphics cards (only in a simulation so far) and drum kits. If you play with either and
-> something goes wrong, please report it in [issues](https://github.com/ElGuslml/GHSmashHRecomp/issues) or on
-> [Discord](https://discord.gg/XQtM5TmNs8).
+> ⚠️ **Not fully tested yet:** AMD and Intel graphics cards (AMD only in a simulation so far), drum kits and singing.
+> If you play with one and something goes wrong, please report it in
+> [issues](https://github.com/ElGuslml/GHSmashHRecomp/issues) or on [Discord](https://discord.gg/XQtM5TmNs8).
 
 ## 🎮 How to play
 
@@ -62,8 +67,9 @@ From then on, the launcher keeps itself up to date: when a new version comes out
 - A graphics card with up-to-date drivers that support Vulkan (practically any card from the last ten years).
 - The [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) (most PCs already
   have it).
-- An Xbox 360 guitar. Any other controller works as a guitar too, and so does the keyboard.
-- To sing (experimental): any microphone connected to the PC, and a controller for the singer.
+- An Xbox 360 guitar, or an Xbox One guitar (through Microsoft GameInput, which the launcher offers to install). Any
+  other controller works as a guitar too, and so does the keyboard.
+- To sing: any microphone connected to the PC, and a controller for the singer.
 
 ## ✨ Features
 
@@ -74,24 +80,63 @@ From then on, the launcher keeps itself up to date: when a new version comes out
 - 🎮 **Auto-strum, GH2 / GH3 style:** on a controller or the keyboard, each fret strums as you press it, so you play
   with the frets alone (a chord is one strum). Turn it on in the launcher's Controls tab; it only acts during a song,
   so the menus work as usual. The whammy bar is the right stick, pushed to either side.
+- 🎸 **Xbox One guitars:** the PDP Riffmaster and Jaguar, the Mad Catz Stratocaster and the CRKD / RedOctane Stage
+  Tour read through Microsoft GameInput, as in [GHWoRRecomp](https://github.com/ElGuslml/GHWoRRecomp). The launcher
+  offers to install GameInput if your PC lacks it.
+- 🥁 **Drum kits on five or four lanes:** a Guitar Hero kit, a Rock Band kit, a controller or the keyboard as drums,
+  on five lanes (Guitar Hero's) or four (Rock Band's) as you choose in the launcher's **Controls** tab.
 - 🎤 **Sing (experimental):** any microphone on your PC is the game's USB microphone. Choose it in the launcher, and
-  choose which controller sings.
+  choose which controller sings (not tested in this game yet).
 - 🖥️ **Sharp, native graphics:** the game is drawn by your graphics card at your screen's resolution, with smooth
   edges (antialiasing) and sharper textures.
 - 🚀 **No first-time stutters:** "Compiling shaders" prepares every graphics combination the game uses for your
   graphics card before you play, in a moment, only the first time and after an update.
 - 🔍 **Upscaling:** AMD FSR 1 or NVIDIA NIS, on any graphics card, with their quality and sharpness: for a 4K screen
-  or a slower graphics card ([how they compare](https://github.com/ElGuslml/GHMetalRecomp/blob/main/docs/scaling.md)).
-- ⚡ **High frame rates:** 60 FPS as on the console, or 120, 144, 160, 165 or 240 FPS if your monitor supports it
-  (experimental). The songs keep their speed and stay in sync. V-Sync is on by default (no tearing, the game in step
-  with your monitor, without V-Sync's usual delay); leave it on with a G-Sync or FreeSync monitor too.
+  or a slower graphics card ([how they compare](https://github.com/ElGuslml/GHMetalRecomp/blob/main/docs/scaling.md)). They, or a lower internal resolution, can go down to
+  540, 480 or 360 lines. Either the stage, the band and the crowd alone are drawn smaller, with the note highway, the
+  HUD and the menus kept sharp at the screen's resolution; or the whole image is drawn smaller, the lightest for the
+  graphics card.
+- 🌗 **Ambient occlusion:** soft shadows in the corners, the folds and where the band touches the stage (XeGTAO, Low to
+  Ultra), which the game does not have; the stage's light beams and haze keep their light. **Texture detail** sharpens
+  the venue's textures.
+- ⚡ **High frame rates:** 60 FPS as on the console, or 72, 75, 90, 100, 120, 144, 160, 165 or 240 FPS if your monitor
+  supports it (experimental), and 300, 360, 480 or Unlimited with V-Sync off (experimental: with V-Sync on the game runs
+  at your monitor's rate). The songs keep their speed and stay in sync. V-Sync is on by default (no tearing, the game
+  in step with your monitor, without V-Sync's usual delay); leave it on with a G-Sync or FreeSync monitor too. Star
+  Power answers every press of Back (Select) at any frame rate. *(Star Power fix by
+  [Panchovix](https://github.com/Panchovix).)*
+- 🪶 **Light on your PC:** the game's threads no longer spin while they wait or wake each other up thousands of times a
+  second, and the renderer records the graphics card's work on a thread of its own and compiles each shader for its
+  draw's textures. In GHMetalRecomp a song at 160 FPS on a 3440x1440 screen takes less than two cores of an
+  i7-13700K.
+- 🎵 **The music in time with the notes:** after a hitch (a loading, a stall), the music no longer falls behind the
+  notes ([details](docs/fixes-from-gh-metallica.md#the-audio-drifts-out-of-sync-during-a-song)).
 - 🔊 **Low latency audio:** optional, in the launcher's Settings: the game takes your audio device in exclusive mode,
   and the sound comes up to about 55 ms sooner (measured in GHMetalRecomp on a USB audio interface).
+- 🔈 **Louder when you need it:** the volume goes up to 200 % in **Settings → Audio**, for a game that sounds quiet next
+  to the rest of your PC (above 100 % its loudest moments can distort). *(By [Panchovix](https://github.com/Panchovix).)*
+- 🛣️ **Your note highway (optional):** in the launcher's **Mods** tab, all previewed with the game's own highway (read
+  from your game files): the highway smaller or larger (80-120 %), longer so that the notes show up earlier at the same
+  speed, as in Clone Hero (up to 170 %, the highway continued in its own perspective), its perspective flatter or
+  steeper (with the notes at the console's speed if you want), the community's black highway, its opacity, and each of
+  the note effects (the burst on a hit, Star Power's, a sustain's sparks, the open note's wave) hidden if you want. In
+  **Mods → Sound**, the whammy bar's sound effect, and how much of your instrument stays when you miss a note (0-100 %;
+  the console mutes it). All as on the console by default.
+- 🎯 **Improved gameplay (optional):** two choices in the launcher's **Mods → Gameplay**, both off by default, as on
+  the console. **Infinite front-end:** a hammer-on, pull-off or tap note fretted before it reaches the hit window counts as soon
+  as it enters it (a missed note or an overstrum clears it, so you fret again). **Sustain drop leniency** (5 to
+  200 ms): a long note's fret let go a moment early to reach the next note, or lifted for an instant, does not drop
+  the sustain.
+- 🖼️ **Custom textures:** put an image named by a texture's hash in the `textures` folder next to the game and it
+  replaces that texture (with NativeXRenderer). The game can log and dump its textures by hash to find them.
 - 📺 **Wide and ultrawide screens:** the stage fills 16:9, 21:9 and wider screens, while the note highway, the HUD and
   the menus keep their shape in the center.
 - 👤 **Profiles:** your saves, achievements and playtime in a profile shared by all the ElGus Recomps launchers.
 - 👥 **Play together:** the controller that presses a button at the title screen plays with your profile; the other
   controllers join as its guests, as on the Xbox 360.
+- 🌐 **Online with your friends (experimental):** the game's online modes through Steam, without Xbox Live: invite your
+  Steam friends who have the game open from the game's friends list, or from Steam
+  ([how it works](docs/online-play.md)).
 - 🏆 **Achievements:** a notification when you unlock one, and all 50 in the launcher or with F7 in the game.
 - 🌍 **Languages:** English, French, German, Italian and Spanish, in the game and in the launcher.
 - 🔄 **Automatic updates** from this page.
@@ -102,16 +147,15 @@ Some problems come from the game itself and happen on an Xbox 360 too. They are 
 each fix can be turned off (the [notes](docs/README.md) say how):
 
 - ⏱️ **Songs drifting out of sync.** On the later Xbox 360 models the music slowly falls behind the notes during a
-  song, until you pause: the game corrects its clock for the first consoles' timer, which runs 0.25 % slow, and the
-  later ones' does not. Here the game's clock runs at the right rate, and whole songs stay in sync
-  ([details](docs/fixes-from-gh-metallica.md#the-audio-drifts-out-of-sync-during-a-song)).
-- 🎛️ **Screen effects you can turn off.** Bloom, depth of field, film grain, color correction, vignette and ink
-  blotches each have a switch in the launcher's **Settings → Graphics** (all on by default, as on the console; with
-  the color correction off, the grain is off too)
-  ([details](docs/fixes-from-gh-metallica.md#turning-off-the-screen-effects)).
+  song, about 150 ms a minute, until you pause: the game corrects its clock for the first consoles' timer, which
+  runs 0.25 % slow, and the later ones' does not. Here the game's clock runs at the right rate, and whole songs stay
+  in sync ([details](docs/fixes-from-gh-metallica.md#the-audio-drifts-out-of-sync-during-a-song)).
+- 🎛️ **Screen effects you can turn off.** Bloom, depth of field, film grain, color correction, vignette and the ink blotches each have a switch in the
+  launcher's **Settings → Effects** (all on by default, as on the console; with the color correction off, the grain is
+  off too) ([details](docs/fixes-from-gh-metallica.md#turning-off-the-screen-effects)).
 
 <p align="center">
-  <img src="docs/images/launcher-screen-effects.png" width="70%" alt="Settings, Graphics: the screen effects' switches">
+  <img src="docs/images/launcher-screen-effects.png" width="70%" alt="Settings, Effects: the screen effects' switches">
 </p>
 
 ## 🧭 GH Smash Hits Launcher
@@ -124,23 +168,32 @@ Everything is set up from **GH Smash Hits Launcher**, with the mouse, the keyboa
 
 | Tab | What you find there |
 |---|---|
-| ▶️ **Play** | Start the game, and see your settings, achievements and updates at a glance. |
+| ▶️ **Play** | Start the game, see your settings and achievements at a glance, and a new version when there is one. |
 | 🏆 **Achievements** | All 50 achievements, the ones you have unlocked and when. |
-| 🎮 **Controls** | Your guitars, controllers and keyboard: what each button or key does, and which controller sings. The keyboard as a guitar (experimental). Frets that strum as you press them, on a controller or the keyboard. A whammy bar's calibration. Your microphone (experimental): device, gain and level. |
-| ⚙️ **Settings** | **Game:** the game's and the launcher's language, Low latency audio. **Video:** monitor, fullscreen or window, resolution, image format (fill a wide screen or keep 16:9), upscaling (AMD FSR 1, NVIDIA NIS) and sharpness, V-Sync (on by default: no tearing, without V-Sync's usual delay; leave it on with a G-Sync or FreeSync monitor too). **Graphics:** renderer, frame rate, antialiasing, texture sharpness, the game's screen effects. |
-| 🔄 **Updates** | Your version, and new ones when they come out. |
+| 🧩 **Mods** | **Highway:** previewed with the game's own highway; its scale, its length (the notes seen earlier at the same speed), perspective (the notes at the console's speed with it, if you want), style (original or dark) and opacity; the note effects, each with a switch. **Gameplay:** infinite front-end for hammer-ons, pull-offs and taps, sustain drop leniency (0-200 ms). **Sound:** the whammy's sound effect, the instrument's volume on a miss. **Tools:** the game's own debug menu, the developer's keys. |
+| 🎮 **Controls** | Your guitars, controllers and keyboard: what each button or key does, and which controller plays drums (five or four lanes) or sings. The keyboard as a guitar or a drum kit (experimental). Frets that strum as you press them, on a controller or the keyboard. Xbox One guitars, and GameInput to install when it is missing. A whammy bar's and a tilt's assignment. Your microphone (experimental): device, gain and level. |
+| ⚙️ **Settings** | **Display:** monitor, fullscreen or window, resolution, image format (fill a wide screen or keep 16:9), frame rate, V-Sync (on by default: no tearing, without V-Sync's usual delay; leave it on with a G-Sync or FreeSync monitor too). **Graphics:** renderer, graphics card, upscaling (AMD FSR 1, NVIDIA NIS) with its quality and the internal resolution (the 3D scene alone or the whole image), antialiasing (SMAA or FXAA), sharpness, texture sharpness, ambient occlusion, texture detail. **Effects:** the game's screen effects. **Audio:** output device, channels (Automatic, Stereo, Mono), volume (up to 200 %), mute in the background, Low latency audio. **Game:** the game's and the launcher's language, the intro videos skipped. **Online** (experimental): online play with your Steam friends. **Updates:** your version, and new ones when they come out (the betas too, if you choose); Play shows a new one. |
 | 👤 **Profile** | Your picture at the top right: hours played, streaks, your week, your games and your favorite achievements. |
 
+<p align="center">
+  <img src="docs/images/launcher-mods.png" width="70%" alt="Mods: the note highway's look, previewed with the game's own highway">
+</p>
+<p align="center"><sub>Mods: the note highway's scale, length, perspective and look, previewed with the game's own highway.</sub></p>
 <p align="center">
   <img src="docs/images/launcher-controls.png" width="49%" alt="Controls: a guitar's frets">
   <img src="docs/images/launcher-microphone.png" width="49%" alt="Controls: the microphone">
 </p>
 <p align="center"><sub>Controls: what each fret of your guitar does, and the microphone you sing with.</sub></p>
 <p align="center">
-  <img src="docs/images/launcher-video.png" width="49%" alt="Settings: Video">
-  <img src="docs/images/launcher-achievements.png" width="49%" alt="Achievements">
+  <img src="docs/images/launcher-display.png" width="49%" alt="Settings: Display">
+  <img src="docs/images/launcher-graphics.png" width="49%" alt="Settings: Graphics">
 </p>
-<p align="center"><sub>Settings (Video: your screen, window or fullscreen, the image format, upscaling) and the achievements.</sub></p>
+<p align="center"><sub>Settings: Display (your screen, window or fullscreen, the image format, the frame rate, V-Sync) and Graphics (the renderer, the graphics card, upscaling, antialiasing).</sub></p>
+<p align="center">
+  <img src="docs/images/launcher-achievements.png" width="49%" alt="Achievements">
+  <img src="docs/images/launcher-online.png" width="49%" alt="Settings: Online">
+</p>
+<p align="center"><sub>The 50 achievements, and online play with your Steam friends.</sub></p>
 
 Your choices are saved as soon as you make them. When you quit the game, the launcher comes back.
 
@@ -166,19 +219,30 @@ graphics instead), and tell us whether it happens there too.
 
 ### Known issues
 
+- 🌐 The leaderboards and the other features that needed Activision's servers are gone with them.
 - 🥁 Drums and singing have not been tested in this game yet: the guitar is known to work.
-- 🎤 Singing is experimental: if the pitch line jumps around, lower the microphone's **Gain** in the launcher; if the
-  game does not hear you, raise it. While a microphone is chosen, Windows shows that the game is using it.
+- 🎶 Downloadable content is not supported yet.
+- 🎤 Singing is experimental (tested with one microphone): if the pitch line jumps around, lower the microphone's
+  **Gain** in the launcher; if the game does not hear you, raise it. While a microphone is chosen, Windows shows that
+  the game is using it.
 - ⌨️ Playing with the keyboard is experimental.
+- 🖼️ Custom textures, ambient occlusion, texture detail and upscaling need NativeXRenderer (the default renderer); with
+  Xenos the game draws its own.
+- 🎛️ With the color correction off, NativeXRenderer's antialiasing (SMAA or FXAA) does not apply; the ambient
+  occlusion and upscaling still do.
+- 🛣️ With two to four players, a perspective other than 100 % and the notes at the console's speed on, the notes come
+  a few percent faster than on the console.
 - 🔊 Some USB audio interfaces add delay in Windows' shared audio mode (a Focusrite Scarlett about 20 ms more than
   a motherboard's audio): calibrate the audio in the game's options.
-- ⚡ Above 60 FPS is experimental: something may still run too fast.
+- 📺 A frame rate that is not a whole fraction of your monitor's refresh rate (90 FPS on a 144 Hz monitor, for
+  example) looks uneven with V-Sync, unless your monitor has G-Sync or FreeSync.
+- ⚡ Above 60 FPS is experimental: something may still run too fast. Above 240 FPS more so.
 - ✨ With the Xenos renderer, or if you skip "Compiling shaders", the first time an effect appears it may show up a
   moment late.
 
 ## ❤️ Support
 
-If you enjoy smashing through the hits on your PC, you can support the work on [Ko-fi](https://ko-fi.com/elguslml) ☕.
+If you enjoy rocking out to Smash Hits on your PC, you can support the work on [Ko-fi](https://ko-fi.com/elguslml) ☕.
 For news about the next updates, follow [@ElGuslml on X](https://x.com/ElGuslml) and join the
 [Discord](https://discord.gg/XQtM5TmNs8). And if you'd like more Xbox 360 classics running natively, the other
 recompiled games are at [ElGus Recomps](https://github.com/ElGuslml/ElGusRecomps).
@@ -197,7 +261,6 @@ natively on Vulkan.
 ## 🚧 In the works
 
 New features on the way:
-- 🌐 **Online multiplayer:** play with your friends over the internet.
 - 🥁 **MIDI drum kits:** play the drums on an electronic drum kit connected to your PC.
 - 💿 **Guitar Hero: World Tour DLC:** import your World Tour songs and play them here.
 - 🎵 **Custom songs:** play songs made by the community.
@@ -223,14 +286,20 @@ subject for many people, so I want to be open about it and explain how the work 
 
 If something doesn't run as well as it should, it's a bug like any other: tell us on
 [Discord](https://discord.gg/XQtM5TmNs8) or open an [issue](https://github.com/ElGuslml/GHSmashHRecomp/issues), and
-it will get fixed. Thanks for giving this game a try! ❤️
+it will get fixed. Thanks for giving this game a try! 🧡
 
 ## 🙏 Credits
 
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), whose runtime is derived from [Xenia](https://xenia.jp).
 - [GHMetalRecomp](https://github.com/ElGuslml/GHMetalRecomp) and [GHVanHRecomp](https://github.com/ElGuslml/GHVanHRecomp),
-  whose fixes this game shares.
+  whose fixes this game shares, and [GHWoRRecomp](https://github.com/ElGuslml/GHWoRRecomp), whose Mods tab came here
+  through them.
 - [extract-xiso](https://github.com/XboxDev/extract-xiso), for extracting game files.
+- [Panchovix](https://github.com/Panchovix), who contributed:
+  - Star Power answering every press above 60 FPS;
+  - the volume up to 200 %;
+  - work on NativeXRenderer's speed (a one-pass present, per-pass GPU timings).
+- [LuisText](https://github.com/LuisText), for contributions that made the game run faster.
 - Developed by Gustavo Garcia with the help of Claude (Anthropic): see [the note about AI](#-a-note-about-ai).
 
 ## 📜 License
