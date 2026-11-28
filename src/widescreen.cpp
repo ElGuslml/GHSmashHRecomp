@@ -352,6 +352,49 @@ void GHSmashHitsTapTrailHook(PPCRegister& r1) {
   }
 }
 
+// The vocal highway's wave (the singer's pitch line behind the moving ball, thicker and colored where the singing hits):
+// sub_821B6DA8 (GH Metallica's sub_821B5EC8, the same code) draws vocalhighwaywaveprops as the tap trail is drawn. Its
+// controlpoints ({x, y, z, w}, x in pixels of the 1280x720 canvas) are copied to 0x82A1DA70 (the first once more before
+// them, the last repeated after them, their count at [0x82823158]); their segments' lengths place wavefadestart /
+// wavefadeend; then each batch of 34 goes to the vertex shader (sub_821C1430) for a fixed strip of up to 558 vertices
+// (DrawVerticesUP at 0x821B77EC). currx, the now line's x where the wave ends, goes into m_splineendpoints and the
+// pass's constants. The ball and the notes are narrowed when drawn (the sprite hooks), the wave was not: at 21:9 it
+// ended left of the ball, the farther the more (players of every Guitar Hero; Gustavo's screenshots of GH Metallica,
+// 2026-11-27). Narrowed here like the tap trail.
+//
+// [[midasm_hook]] at 0x821B7590 in sub_821B6DA8 (b 0x821B75A0, only when the props have currx): f31 = currx.
+void GHSmashHitsVocalWaveEndHook(PPCRegister& f31) {
+  uint8_t* base = ghsmashhits::GuestBase();
+  double factor = NarrowFactor(base);
+  if (factor != 1.0) {
+    f31.f64 = double(float(640.0 + (f31.f64 - 640.0) / factor));
+  }
+}
+
+// [[midasm_hook]] at 0x821B7634 in sub_821B6DA8 (lwz r11,12632(r18), before the batches; the lengths and the fades
+// already measured on the canvas): r28 = the copied points (0x82A1DA70). The batches read up to 31 * ((n - 1) / 34) + 33
+// < n + 34 points, each x narrowed once.
+void GHSmashHitsVocalWaveHook(PPCRegister& r28) {
+  uint8_t* base = ghsmashhits::GuestBase();
+  double factor = NarrowFactor(base);
+  if (factor == 1.0) {
+    return;
+  }
+  constexpr uint32_t kVocalWavePointCount = 0x82823158;
+  int32_t count = int32_t(LoadWord(base, kVocalWavePointCount));
+  if (count <= 0 || count > 256) {
+    return;
+  }
+  static std::atomic<bool> logged{false};
+  if (!logged.exchange(true)) {
+    REXLOG_INFO("[ultrawide] the vocal highway's wave narrowed with the 2D layer ({} points)", count);
+  }
+  for (int32_t i = 0; i < count + 34; ++i) {
+    uint32_t x = r28.u32 + uint32_t(i) * 16;
+    StoreFloat(base, x, float(640.0 + (LoadFloat(base, x) - 640.0) / factor));
+  }
+}
+
 // [[midasm_hook]] at 0x821B4378 in sub_821B3DB8, a sprite drawn as a grid of quads (the highway's board): r3 = the
 // device, before EndVertices; the vertices BeginVertices handed out are 20 bytes each (x, y, color, u, v).
 void GHSmashHitsMeshSpriteHook(PPCRegister& r3) {

@@ -1,0 +1,16 @@
+# The launcher's Mods > Highway > Note effects (src/note_effects.cpp): GH Warriors of Rock's (its
+# hooks/note_effects.toml), each site found again here (local_docs/04-mods-from-gh-metallica.md).
+[[midasm_hook]]
+address = 0x8219B728   # bl 0x821B2F20 (NoteFX, sub_8219B4A8: the burst's emission; r28 = the flash's material)
+name = "GHSmashHitsNoteFxHook"
+registers = ["r28"]
+jump_address_on_true = 0x8219B8D0   # particle_id, fx_id and container_id written back (the missing container's way)
+[[midasm_hook]]
+address = 0x8219BA38   # lis r10,9264 (WhammyFXOn, sub_8219B938: the held pattern just read into [r1 + 104])
+name = "GHSmashHitsWhammyFxHook"
+registers = ["r1"]
+[[midasm_hook]]
+address = 0x821B2998   # mflr r12 (the entry of sub_821B2998, Create2DParticleSystem: r3 = its params)
+name = "GHSmashHitsParticleSystemHook"
+registers = ["r3"]
+return_on_true = true

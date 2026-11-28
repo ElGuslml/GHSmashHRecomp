@@ -160,6 +160,11 @@ const native_x_renderer::Profile& NativeXRendererProfile() {
     // field's separable 16-tap blurs (offsets and weights in c64-c95 for 320x180 texels). At the render scale those
     // offsets skip host texels (GH Metallica's bloom showed a lattice): they stay at 1x, as on the console.
     p.unscaled_screen_fractions = true;
+    // The ambient occlusion's reach (native_x_renderer_ao, library D178; off unless the launcher's Graphics row turns it
+    // on) in the game's world units. The cameras' far plane is 500 (the script CameraCuts_StartCallback's far_clip, as
+    // GH Metallica's), GH Warriors of Rock's 400 in meters: the same engine's units, so its 0.5 (the folds, corners and
+    // ledges shaded, not whole walls). This game has no ambient occlusion of its own to turn off.
+    p.ao_radius = 0.5f;
     // The pipeline list (D129): every shader the game has is in DATA/FXFILES/MaterialLibrary.bin.xen, as in GH
     // Metallica (NativeXRenderer's D129, D133).
     static const char* const kShaderFiles[] = {"DATA/FXFILES/MaterialLibrary.bin.xen"};

@@ -74,6 +74,12 @@ set(GHSMASHHITS_SOURCES
     src/native_x_renderer_ghsmashhits.cpp
     src/online_text.cpp
     src/options.cpp
+    src/fence_stamps.cpp
+    src/gameplay.cpp
+    src/mods.cpp
+    src/note_effects.cpp
+    src/script_globals.cpp
+    src/drums.cpp
     src/players.cpp
     src/quit_prompt.cpp
     src/region.cpp

@@ -1,0 +1,25 @@
+# The launcher's Mods (src/mods.cpp): the highway's cut-out of the venue, the whammy's bend and the instrument's volume
+# on a miss, GH Warriors of Rock's (its ghwor_functions.toml), each site found again here (local_docs/04).
+[[midasm_hook]]
+address = 0x823F9DA0   # mflr r12 (the entry of sub_823F9DA0, SetViewportProperties: r3 = its params, r4 = the script)
+name = "GHSmashHitsHighwayPrepassHook"
+registers = ["r3", "r4"]
+return_on_true = true
+[[midasm_hook]]
+address = 0x82148550   # bl 0x820E3178 (sub_82148290: the local player's whammy bend, f1)
+name = "GHSmashHitsWhammySoundHook"
+registers = ["f1"]
+[[midasm_hook]]
+address = 0x820E2CA0   # mflr r12 (entry of sub_820E2CA0, the instrument's volume ramp: r3 = the song player, r4 = the player 1-4, r5 = the flag)
+name = "GHSmashHitsMissVolumeHook"
+registers = ["r3", "r4", "r5"]
+[[midasm_hook]]
+address = 0x820E2E1C   # lis r10,-32256 (sub_820E2CA0: after bl 0x820E2990, f1 = the target, f0 = the ramp's time)
+name = "GHSmashHitsMissVolumeSingleHook"
+registers = ["r31", "f1", "f0"]
+# The one-player HUD (the multiplier and the Star Power meter) placed and scaled with the highway: its layout's g1
+# group set right before setup_band_hud builds hud_root (src/mods.cpp, GHSmashHitsHudLayoutHook).
+[[midasm_hook]]
+address = 0x823F66C0   # mflr r12 (entry of sub_823F66C0, CreateScreenElement: r3 = its params)
+name = "GHSmashHitsHudLayoutHook"
+registers = ["r3"]

@@ -1,0 +1,38 @@
+# The launcher's Mods > Gameplay (src/gameplay.cpp): the infinite front-end and the sustain drop leniency, GH Warriors
+# of Rock's (its hooks/gameplay.toml), each site found again here and checked instruction by instruction against WoR's
+# (local_docs/04-mods-from-gh-metallica.md). A hook at a branch target runs after its label: on every way in.
+
+# A player's input in each frame (sub_82137B50 = WoR's sub_82180BA0): the frets held at [r1+88], the strum at [r1+124],
+# the player in r26; the last frame's frets at +0xC0E8.
+[[midasm_hook]]
+address = 0x821383C4   # lis r11,0 (before the hammer candidate; reached from 0x82138310 bne and 0x8213831C blt)
+name = "GHSmashHitsFrontEndHook"
+registers = ["r1", "r26"]
+[[midasm_hook]]
+address = 0x821389FC   # fmadds f0,f28,f31,f30 (right after 0x821389F8 li r31,0, where every hit goes)
+name = "GHSmashHitsFrontEndHitHook"
+registers = ["r26"]
+[[midasm_hook]]
+address = 0x82137E20   # lis r11,0 (a note missed; the last hit at +0xC0D8 set to 0 after it)
+name = "GHSmashHitsFrontEndMissHook"
+registers = ["r26"]
+[[midasm_hook]]
+address = 0x82138CA0   # lis r11,0 (an overstrum, its first copy; the last hit set to 0 at 0x82138CB4)
+name = "GHSmashHitsFrontEndOverstrumHook"
+registers = ["r26"]
+[[midasm_hook]]
+address = 0x82138CE8   # lis r11,0 (an overstrum, its second copy; the last hit set to 0 at 0x82138CFC)
+name = "GHSmashHitsFrontEndOverstrumHook"
+registers = ["r26"]
+
+# A player's sustain in each frame (sub_82148A18 = WoR's sub_8218ED00): the frets held in r11, broken strings off.
+[[midasm_hook]]
+address = 0x82148BC8   # mr r25,r11 (r3 = broken_string_mask, r31 = the player)
+name = "GHSmashHitsSustainHeldHook"
+registers = ["r11", "r3", "r31"]
+
+# A drum kit on five lanes unless marked four-lane (src/drums.cpp): sub_8239E3A0, the port's state in each frame.
+[[midasm_hook]]
+address = 0x8239E6F0   # cmpwi cr6,r10,11 (after lwz r10,8(r31): r10 = the port's type, r31 = the port)
+name = "GHSmashHitsDrumKitLanesHook"
+registers = ["r10", "r31"]
