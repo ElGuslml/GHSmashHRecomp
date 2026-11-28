@@ -315,6 +315,17 @@ registers = ["f0"]
 address = 0x8251FC88   # mr r11,r24 (sub_8251FA60), after lwz r31,12(r25): r31 = the effects' mask
 name = "GHSmashHitsScreenFxMaskHook"
 registers = ["r31"]
+# With the color correction off, the game's copy of the finished scene still made (src/screen_fx.cpp,
+# ghsmashhits_fx_scene_copy): NativeXRenderer's 3D view ends at it.
+[[midasm_hook]]
+address = 0x8251FDD4   # beq cr6,0x8251FE84 (the color bit's branch, after lfs f31): on to the copy's setup
+name = "GHSmashHitsSceneCopyHook"
+registers = ["r25"]
+jump_address_on_true = 0x8251FDFC
+[[midasm_hook]]
+address = 0x8251FE2C   # lwz r11,12808(r27), after the copy's Resolve: on to the composite, the copy not bound
+name = "GHSmashHitsSceneCopyBindHook"
+jump_address_on_true = 0x8251FE84
 
 # The game's territory (src/region.cpp): XGetGameRegion's answer, which the SDK gives as the rest of the world for every
 # game, as a console in America gives it: this game's name on its title screen and its legal screens depend on it.
